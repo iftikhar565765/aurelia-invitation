@@ -291,7 +291,7 @@
     'palette-swatches': 'Palette swatches',
     'palette-dresscode': 'Dress code note',
     'day-words': 'The string of moments',
-    'venue-illustration': 'The orangery illustration',
+    'venue-illustration': 'The garden urn still life',
     'rsvp-watermark': 'RSVP watermark',
     'rsvp-ornament': 'RSVP ornament',
     'countdown-clock': 'Countdown clock',

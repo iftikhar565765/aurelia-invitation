@@ -11,8 +11,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "mumtaz-invitations",
-      "database_id": "dfeca9e2-e920-466a-8d5d-49be01a1a121"
+      "database_name": "aurelia-invitations",
+      "database_id": "4e977502-ab44-43aa-b87f-a1331f52c034"
     }
   ]
 }

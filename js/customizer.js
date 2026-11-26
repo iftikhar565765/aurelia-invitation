@@ -98,7 +98,7 @@
     'palette-dresscode': 'Dress code card',
     'palette-swatches': 'Palette swatches',
     'day-words': 'The string of moments',
-    'venue-illustration': 'The orangery illustration',
+    'venue-illustration': 'The garden urn still life',
     'countdown-sprig': 'The countdown wreath',
     'countdown-clock': 'Countdown clock',
     'rsvp-watermark': 'RSVP watermark',
