@@ -1,0 +1,21 @@
+{
+  "name": "aurelia-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aurelia — a gilded orangery wedding invitation: orangery ivory paper, engraved antique gold, blush garden roses, sage and deep fern greens, Bodoni & Pinyon Script. Cloudflare Workers (static assets + API) + D1",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev --port 8788",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.156.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "allowScripts": {
+    "workerd@1.20261023.1": true
+  }
+}

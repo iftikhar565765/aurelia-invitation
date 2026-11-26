@@ -1,0 +1,58 @@
+/* ═══════════════════════════════════════════════════════════════
+   AURELIA · responsive.css — the estate at every size
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .hero-spray--l { left: -10%; }
+  .hero-spray--r { right: -10%; }
+  .opening__corner--tl { left: -12%; }
+  .opening__corner--tr { right: -12%; }
+}
+
+@media (max-width: 760px) {
+  .opening__corner { width: clamp(8rem, 38vw, 12rem); }
+  .opening__watermark { font-size: clamp(6rem, 30vw, 10rem); }
+
+  .estate-stage__swag { width: 136%; }
+
+  /* the programme stacks: numeral ring above its card */
+  .program__item {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: .8rem;
+  }
+  .program__card { width: 100%; }
+  .program__sprig { width: 46px; }
+
+  .particulars-row { grid-template-columns: 1fr; }
+
+  /* the clock becomes a 2×2 plate with a cross divider */
+  .count-clock { display: grid; grid-template-columns: auto auto; justify-content: center; row-gap: 1.3rem; }
+  .count-unit { padding-inline: clamp(1.6rem, 7vw, 2.6rem); }
+  .count-unit + .count-unit { border-left: 0; }
+  .count-unit:nth-child(even) { border-left: 1px solid color-mix(in srgb, var(--champagne) 26%, transparent); }
+  .count-unit:nth-child(n+3) { border-top: 1px solid color-mix(in srgb, var(--champagne) 26%, transparent); padding-top: 1.3rem; }
+
+  .swatch-name { letter-spacing: .1em; font-size: .56rem; }
+  .palette-swatches { gap: 1.1rem 1.4rem; }
+
+  .closing-plate__art { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .hero-spray { width: clamp(7.5rem, 30vw, 11rem); }
+
+  .estate-card { border-radius: 260px 260px 5px 5px; }
+  .estate-card::before { border-radius: 252px 252px 3px 3px; }
+
+  .venue-plate { border-radius: 240px 240px 4px 4px; }
+  .venue-plate::after { border-radius: 232px 232px 3px 3px; }
+  .venue-plate__art { border-radius: 228px 228px 2px 2px; }
+
+  .std-actions .btn { width: min(280px, 82vw); }
+  .day-words { grid-template-columns: repeat(2, auto); gap: 1rem 1.4rem; }
+  .day-word__text { font-size: 1.02rem; }
+  .reading-lines { font-size: 1.04rem; line-height: 1.9; }
+  .watermark-script { font-size: clamp(4rem, 20vw, 7rem); right: -4%; }
+  .reading-plate__wreath { width: 104px; top: -46px; }
+}

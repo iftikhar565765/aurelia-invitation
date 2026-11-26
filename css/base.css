@@ -1,0 +1,295 @@
+/* ═══════════════════════════════════════════════════════════════
+   AURELIA · base.css — foundations of the gilded orangery
+   ---------------------------------------------------------------
+   Playfair Display editorial titles, Libre Caslon prose, Bodoni
+   Moda engraved numerals, gold-edged buttons, Pinyon Script for
+   the romantic hand. Every colour is a token overwritten at
+   runtime by main.js applyTheme().
+   ═══════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* the estate keeps no calligraphic tongue, but the rule is
+   harmless if a translated line ever carries one               */
+[lang="ar"] { font-family: var(--font-arabic); }
+
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-inline-size: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection { background: color-mix(in srgb, var(--champagne) 30%, transparent); }
+
+/* ═══ THE SUITE — the whole garden walk ═════════════════════════ */
+
+.sheet {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--ivory);
+}
+
+/* ═══ TYPE ══════════════════════════════════════════════════════ */
+
+.script { font-family: var(--font-script); font-weight: 400; }
+
+.label-caps {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .26em;
+  font-size: .68rem;
+  color: var(--champagne-soft);
+}
+
+/* the eyebrow — an estate chapter mark: letterspaced caps with a
+   small gold lozenge at each end */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .32em;
+  font-size: var(--fs-label);
+  color: var(--champagne-soft);
+  padding-inline: 4px;
+  text-indent: .32em;
+}
+.kicker::before,
+.kicker::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--gold-line);
+  rotate: 45deg;
+}
+.kicker--center { margin-inline: auto; }
+.kicker--ink { color: var(--burgundy); }
+.kicker--ink::before,
+.kicker--ink::after { background: var(--line-strong); }
+.kicker--light { color: var(--gilding); }
+.kicker--light::before,
+.kicker--light::after { background: var(--gilding-soft); }
+
+/* chapter display — engraved Playfair with a script echo */
+.display {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 6vw, 3.7rem);
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: .015em;
+}
+.display .script {
+  font-size: .96em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--gold-ink);
+}
+
+.prose {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.prose--dropcap::first-letter {
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  font-size: 3.2em;
+  line-height: .8;
+  float: left;
+  padding: .08em .14em 0 0;
+  color: var(--champagne-soft);
+}
+
+.hand {
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+
+/* the foil numeral — beaten gold leaf for grand dates */
+.foil {
+  background: linear-gradient(168deg,
+    color-mix(in srgb, var(--champagne-soft) 72%, #6E5420) 8%,
+    color-mix(in srgb, var(--champagne) 78%, #E3C888) 34%,
+    color-mix(in srgb, var(--champagne) 86%, #F1DCA6) 54%,
+    var(--champagne-soft) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.small { font-size: .8rem; color: var(--ink-soft); }
+
+/* ═══ BUTTONS — engraved estate tickets: gold-edged ════════════ */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .95rem 1.9rem;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  box-shadow: none;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease),
+    background-color .25s var(--ease), color .25s var(--ease),
+    border-color .25s var(--ease), filter .25s var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--gold-faint);
+  border-radius: 1px;
+  pointer-events: none;
+  transition: border-color .25s var(--ease);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:hover::before { border-color: color-mix(in srgb, var(--champagne) 55%, transparent); }
+.btn:active { transform: translateY(0); }
+.btn .icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the garden ticket — deep fern with engraved gold edges */
+.btn--garden {
+  color: var(--paper-raised);
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--burgundy) 82%, white 18%) 0%,
+    var(--burgundy) 46%,
+    var(--burgundy-deep) 100%);
+  border-color: color-mix(in srgb, var(--champagne) 48%, transparent);
+}
+.btn--garden::before { border-color: color-mix(in srgb, var(--champagne) 38%, transparent); }
+.btn--garden:hover { filter: brightness(1.07); }
+
+.btn--goldline {
+  color: var(--champagne-soft);
+  background:
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--champagne) 16%, transparent) 0%,
+      transparent 60%) ,
+    var(--paper-raised);
+  border-color: color-mix(in srgb, var(--champagne) 62%, transparent);
+}
+.btn--goldline::before { border-color: color-mix(in srgb, var(--champagne) 40%, transparent); }
+.btn--goldline:hover { filter: brightness(1.03); border-color: var(--champagne); }
+
+.btn--ghost {
+  color: inherit;
+  border-color: color-mix(in srgb, currentColor 36%, transparent);
+  background: transparent;
+}
+.btn--ghost::before { border-color: transparent; }
+.btn--ghost:hover { border-color: currentColor; }
+.btn--ghost.btn--ink { color: var(--ink); }
+
+/* legacy alias kept for the customizer's reply-preview button */
+.btn--moon { color: var(--paper-raised); background: var(--burgundy); border-color: var(--line-strong); }
+
+/* ═══ SHARED ORNAMENT STROKES ═══════════════════════════════════ */
+
+.orn-line { stroke: var(--champagne-soft); fill: none; stroke-width: 1.6; }
+.orn-line--thin { stroke-width: 1; }
+.rule { stroke: var(--paper-line); fill: none; stroke-width: 1; }
+.dot-gold { fill: var(--champagne-soft); }
+.orn-dot { fill: var(--champagne-soft); }
+.petal { fill: color-mix(in srgb, var(--rose) 60%, transparent); }
+
+/* ═══ FLOATING AUDIO — the only piece of "chrome" allowed ═══════ */
+
+.audio-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft);
+  color: var(--gilding);
+  display: grid;
+  place-items: center;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.audio-float:hover { transform: translateY(-1px); }
+.audio-float .icon { width: 18px; height: 18px; }
+.audio-float[hidden] { display: none; }
+
+/* ═══ REVEAL MOTION ═════════════════════════════════════════════ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity .9s ease,
+    transform .9s var(--ease);
+}
+.reveal.in-view { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+/* while the seal holds, the garden waits behind the gate */
+body.intro-pending { overflow: hidden; height: 100dvh; }
+body.intro-pending #main-content { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}

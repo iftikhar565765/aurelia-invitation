@@ -1,0 +1,105 @@
+/* ═══════════════════════════════════════════════════════════════
+   AURELIA · variables.css — the gilded orangery design system
+   ---------------------------------------------------------------
+   Built from four materials of the estate: orangery ivory paper,
+   engraved antique gold, garden sage and deep fern greens, with
+   blush garden roses. Dark bands are the evening garden — deep
+   fern under lantern light. Every colour token is overwritten at
+   runtime by main.js applyTheme(); defaults mirror the aurelia
+   (estate) preset.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── the aurelia palette (the estate) ──────────────────────── */
+  --burgundy:      #3D4A32;   /* deep fern — primary accent        */
+  --burgundy-deep: #2E3826;   /* compressed fern                   */
+  --wine:          #2C3522;   /* evening garden — warm dark        */
+  --crimson:       #E4D6AF;   /* pale gold — light accent           */
+  --champagne:     #B18C43;   /* antique gold                       */
+  --champagne-soft:#8F6E2C;   /* burnished gold                     */
+  --parchment:     #F4EDDB;   /* orangery cream                     */
+  --ivory:         #FBF7ED;   /* orangery ivory page ground         */
+  --paper-raised:  #FFFEF9;   /* raised card paper                   */
+  --night:         #313D27;   /* evening garden band                */
+  --night-deep:    #232C1B;   /* deep evening                        */
+  --olive:         #5F6E4E;   /* botanical green                    */
+  --olive-deep:    #46523A;   /* deep foliage                        */
+  --sage:          #C7CBA6;   /* pale sage                           */
+  --rose:          #E9C8B4;   /* blush garden rose                   */
+  --ink:           #342E20;   /* sepia ink (writing brown)          */
+  --ink-soft:      #6E6752;   /* garden umber                        */
+  --charcoal:      #A39C86;   /* weathered stone                    */
+
+  /* ── derived golds ────────────────────────────────────────── */
+  --gold:          var(--champagne);
+  --gold-bright:   color-mix(in srgb, var(--champagne) 60%, #EFD9A0);
+  --gold-dim:      color-mix(in srgb, var(--champagne) 62%, var(--ink) 12%);
+  --gold-ink:      color-mix(in srgb, var(--champagne-soft) 78%, var(--ink) 22%);
+  --gold-line:     color-mix(in srgb, var(--champagne) 52%, transparent);
+  --gold-faint:    color-mix(in srgb, var(--champagne) 28%, transparent);
+  --gold-ghost:    color-mix(in srgb, var(--champagne) 14%, transparent);
+
+  /* ── paper tones ──────────────────────────────────────────── */
+  --paper-line:    color-mix(in srgb, var(--champagne-soft) 42%, transparent);
+  --paper-wash:    color-mix(in srgb, var(--olive) 3%, var(--paper-raised));
+  --cream-deep:    color-mix(in srgb, var(--parchment) 60%, var(--ivory) 40%);
+
+  /* ── the estate's own derived tones — glasshouse light ────── */
+  --sky-1:         var(--parchment);
+  --sky-2:         color-mix(in srgb, var(--ivory) 72%, var(--sage) 28%);
+  --glass:         color-mix(in srgb, var(--paper-raised) 72%, transparent);
+  --glass-deep:    color-mix(in srgb, var(--parchment) 62%, transparent);
+  --glass-edge:    color-mix(in srgb, var(--champagne) 30%, transparent);
+  --gilding:       color-mix(in srgb, var(--champagne) 62%, var(--parchment) 38%);
+  --gilding-soft:  color-mix(in srgb, var(--champagne) 55%, transparent);
+  --band-ink:      var(--parchment);
+  --band-faint:    color-mix(in srgb, var(--parchment) 58%, transparent);
+  --ember:         color-mix(in srgb, var(--champagne) 44%, #F3E6BE 56%);
+
+  /* ── luxury hardware — hairlines and soft shadow layers ───── */
+  --line:          color-mix(in srgb, var(--champagne) 46%, transparent);
+  --line-strong:   color-mix(in srgb, var(--champagne-soft) 66%, transparent);
+  --shadow-soft:   0 12px 34px -16px color-mix(in srgb, var(--olive-deep) 30%, transparent),
+                   0 3px 10px -6px color-mix(in srgb, var(--olive-deep) 16%, transparent);
+  --shadow-lift:   0 24px 60px -28px color-mix(in srgb, var(--olive-deep) 34%, transparent),
+                   0 6px 18px -10px color-mix(in srgb, var(--olive-deep) 20%, transparent);
+  --shadow-card:   var(--shadow-lift);
+  --shadow-gold:   0 1px 0 rgba(255, 252, 243, .7) inset;
+  --shadow-seal:   0 4px 12px color-mix(in srgb, var(--champagne-soft) 30%, transparent),
+                   0 16px 34px color-mix(in srgb, var(--champagne-soft) 18%, transparent);
+
+  /* ── type ─────────────────────────────────────────────────────
+     Bodoni Moda — engraved estate display & numerals ·
+     Playfair Display — editorial chapter titles · Pinyon Script
+     — the engraver's romantic hand · Homemade Apple — pencil
+     marginalia · Libre Caslon Text — the prose · Jost — labels.
+     All overwritten at runtime from config.fonts.                */
+  --font-editorial: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --font-display:   'Bodoni Moda', 'Playfair Display', 'Georgia', serif;
+  --font-script:    'Pinyon Script', 'Great Vibes', 'Segoe Script', cursive;
+  --font-hand:      'Homemade Apple', 'La Belle Aurore', 'Segoe Script', cursive;
+  --font-body:      'Libre Caslon Text', 'Georgia', 'Times New Roman', serif;
+  --font-ui:        'Jost', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --font-arabic:    'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+  --font-arabic-disp: 'Aref Ruqaa', 'Amiri', serif;
+
+  /* ── flow of type sizes ───────────────────────────────────── */
+  --fs-hero-names:  clamp(2.9rem, 8vw, 5.4rem);
+  --fs-display:     clamp(2.1rem, 5.2vw, 3.3rem);
+  --fs-title:       clamp(1.55rem, 3.6vw, 2.35rem);
+  --fs-subtitle:    clamp(1.02rem, 2.2vw, 1.28rem);
+  --fs-body:        clamp(.98rem, 1.7vw, 1.13rem);
+  --fs-label:       clamp(.66rem, 1.25vw, .78rem);
+  --fs-numerals:    clamp(2rem, 5vw, 3.1rem);
+
+  /* ── measures & rhythm ────────────────────────────────────── */
+  --measure:        34rem;
+  --scene-pad-y:    clamp(4.4rem, 10vh, 7.2rem);
+  --scene-pad-x:    clamp(1.4rem, 5vw, 3.2rem);
+  --card-radius:    4px;
+  --arch-radius:    999px;
+  --speed:          .42s;
+  --ease:           cubic-bezier(.22, .75, .3, 1);
+
+  color-scheme: light;
+}
